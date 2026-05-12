@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Details about a user and their business preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "businessType": { "type": "string" },
+        "projectType": { "type": "string" },
+        "budget": { "type": "number" },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "designStyle": { "type": "string" },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "onboardingCompleted"]
+    },
+    "Template": {
+      "title": "Website Template",
+      "description": "A purchasable or selectable website theme.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "businessType": { "type": "string" },
+        "price": { "type": "number" },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "thumbnailUrl": { "type": "string" },
+        "previewUrl": { "type": "string" },
+        "category": { "type": "string", "enum": ["Basic", "Normal", "Advanced", "Premium"] },
+        "isAiPowered": { "type": "boolean" }
+      },
+      "required": ["id", "name", "businessType", "price"]
+    },
+    "Order": {
+      "title": "Project Order",
+      "description": "A project order placed by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "templateId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in-progress", "completed", "rejected"] },
+        "requirements": { "type": "string" },
+        "totalPrice": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "templateId", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Store user profiles."
+    },
+    "/templates/{templateId}": {
+      "schema": "Template",
+      "description": "Store website templates."
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Store project orders."
+    }
+  }
+}
